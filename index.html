@@ -90,6 +90,7 @@ header.top{flex:none;display:flex;align-items:center;gap:12px;padding:8px 14px;b
 .tch i,.lp i{position:absolute;left:0;bottom:0;height:6px;width:0;background:var(--o)}
 .tch.pressing i,.lp.pressing i{width:100%;transition:width var(--lp) linear}
 .lp{position:relative;overflow:hidden}
+.tch,.lp{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 
 /* 수준, 친구 고르기 */
 .levels,.chars{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-content:center}

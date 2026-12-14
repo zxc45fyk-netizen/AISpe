@@ -144,13 +144,16 @@ SCREENS.settings=app=>{
     <h2>읽어 주는 빠르기</h2><div class="row rates">${rates.map(([v,t])=>`<button class="btn sm ${Math.abs(S.rate-v)<.01?'on':''}" data-v="${v}">${t}</button>`).join('')}</div>
     <h2>효과음</h2><div class="row"><button class="btn sm snd2 ${S.sound?'on':''}">${S.sound?'소리 켜짐':'소리 꺼짐'}</button></div>
     <h2>바꾸기</h2><div class="row"><button class="btn sm" id="lv">놀이 방법 (${LEVELS[S.level]?.name||'-'})</button><button class="btn sm" id="ch">함께 다닐 친구</button></div>
-    <h2>처음부터 다시</h2><p class="note">다음 학생이 쓸 때 누르세요. 별, 꾸미기, 마을 불, 약속 카드가 처음 상태로 돌아가요. 활동 기록과 녹음은 남아요 (선생님 화면에서 지울 수 있어요).</p>
-    <div class="row"><button class="btn sm lp reset"><span>3초 동안 길게 누르기</span><i></i></button></div></div>`;
+    <h2>처음부터 다시</h2><p class="note">다음 학생이 쓸 때 누르세요. 누르면 한 번 더 물어봐요. 별, 꾸미기, 마을 불, 약속 카드가 처음 상태로 돌아가요. 활동 기록과 녹음은 남아요 (선생님 화면에서 지울 수 있어요).</p>
+    <div class="row"><button class="btn sm reset"><span>처음부터 다시</span></button></div></div>`;
   say('설정이에요. 읽어 주는 빠르기와 효과음을 바꿀 수 있어요.');
   $$('.rates .btn',b).forEach(e=>e.onclick=()=>{S.rate=+e.dataset.v;save();$$('.rates .btn',b).forEach(x=>x.classList.toggle('on',x===e));speak('이 빠르기로 읽어 줄게요.');});
   $('.snd2',b).onclick=e=>{S.sound=!S.sound;save();e.currentTarget.textContent=S.sound?'소리 켜짐':'소리 꺼짐';e.currentTarget.classList.toggle('on',S.sound);sfx('tap');go('settings');};
   $('#lv',b).onclick=()=>go('level','back');$('#ch',b).onclick=()=>go('char');
-  longPress($('.reset',b),3000,()=>{const keep={rate:S.rate,sound:S.sound,seenMic:S.seenMic};S=Object.assign(DEF(),keep);save();cheer('처음 상태로 돌아갔어요.',true);setTimeout(()=>go('start'),900);});
+  $('.reset',b).onclick=()=>{sfx('tap');
+    const m=modal(`<p><b>처음부터 다시 할까요?</b><br>별, 꾸미기, 마을 불, 약속 카드가 처음으로 돌아가요.<br>활동 기록과 녹음은 남아요.</p><div class="row"><button class="btn sm no">아니요</button><button class="btn sm go yes">네, 처음부터 다시</button></div>`);
+    speak('처음부터 다시 할까요?');$('.no',m).onclick=closeModal;
+    $('.yes',m).onclick=()=>{closeModal();const keep={rate:S.rate,sound:S.sound,seenMic:S.seenMic};S=Object.assign(DEF(),keep);save();cheer('처음 상태로 돌아갔어요.',true);setTimeout(()=>go('start'),900);};};
 };
 
 /* ---------- 미션 진행 틀 ---------- */

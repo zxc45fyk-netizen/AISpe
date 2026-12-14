@@ -134,8 +134,8 @@ function giveStar(from){
 function longPress(el,ms,done){
   let t=null;el.style.setProperty('--lp',ms+'ms');
   const stop=()=>{clearTimeout(t);el.classList.remove('pressing');};
-  el.addEventListener('pointerdown',e=>{e.preventDefault();el.classList.add('pressing');t=setTimeout(()=>{stop();done();},ms);});
-  ['pointerup','pointerleave','pointercancel'].forEach(n=>el.addEventListener(n,stop));
+  el.addEventListener('pointerdown',e=>{e.preventDefault();try{el.setPointerCapture(e.pointerId);}catch(_){}clearTimeout(t);el.classList.add('pressing');t=setTimeout(()=>{stop();done();},ms);});
+  ['pointerup','pointercancel'].forEach(n=>el.addEventListener(n,stop));
   el.addEventListener('contextmenu',e=>e.preventDefault());
 }
 
