@@ -179,10 +179,10 @@ SCREENS.done=(app,{mid,was})=>{
 
 /* ---------- 나의 하루 약속 카드 ---------- */
 const SLOTS=[
-  {no:1,m:'m1',t:'AI 친구가 잘하는 일을 하나 말해요'},
-  {no:2,m:'m2',t:'생각, 도움, 결정 순서를 알아요'},
-  {no:3,m:'m3',t:'내가 직접 할 일을 하나 정해요',pick:'s3',q:'내가 직접 할 일을 하나 골라요.',opts:[{t:'내 가방은 내가 챙겨요',s:'가방 챙기기',icon:'bag'},{t:'숙제는 내가 먼저 해 봐요',s:'숙제하기',icon:'pencil'},{t:'친구에게 내가 먼저 인사해요',s:'인사하기',icon:'wave'}]},
-  {no:4,m:'m4',t:'마음이 힘든 일은 사람에게 말해요',pick:'s4',q:'마음이 힘들 때 누구에게 말할까요?',opts:[{t:'친구에게 말해요',s:'친구',icon:'friend'},{t:'선생님께 말해요',s:'선생님',icon:'teacher'},{t:'가족에게 말해요',s:'가족',icon:'family'}]}
+  {no:1,m:'m1',icon:'robot',t:'AI 친구가 잘하는 일을 하나 말해요'},
+  {no:2,m:'m2',icon:'bulb',t:'생각, 도움, 결정 순서를 알아요'},
+  {no:3,m:'m3',icon:'person',t:'내가 직접 할 일을 하나 정해요',pick:'s3',q:'내가 직접 할 일을 하나 골라요.',opts:[{t:'내 가방은 내가 챙겨요',s:'가방 챙기기',icon:'bag'},{t:'숙제는 내가 먼저 해 봐요',s:'숙제하기',icon:'pencil'},{t:'친구에게 내가 먼저 인사해요',s:'인사하기',icon:'wave'}]},
+  {no:4,m:'m4',icon:'heart',t:'마음이 힘든 일은 사람에게 말해요',pick:'s4',q:'마음이 힘들 때 누구에게 말할까요?',opts:[{t:'친구에게 말해요',s:'친구',icon:'friend'},{t:'선생님께 말해요',s:'선생님',icon:'teacher'},{t:'가족에게 말해요',s:'가족',icon:'family'}]}
 ];
 const STICKERS=['star','heart','flower','sun','clover','robot'];
 SCREENS.promise=app=>{
@@ -193,7 +193,7 @@ SCREENS.promise=app=>{
     b.innerHTML=`<div class="pcard panel"><div class="pslots">${SLOTS.map(s=>{const open=!!S.done[s.m];const st=pr.st[s.no]||[];
       const ch=s.pick&&pr[s.pick]?s.opts.find(o=>o.t===pr[s.pick]):null;const w=s.pick&&pr['w'+s.no];
       return `<div class="pslot ${open?'open':'locked'}" data-no="${s.no}" role="button" tabindex="0">
-        <div class="pnum">${s.no}</div><p data-say="${s.t}">${s.t}</p>
+        <div class="pnum">${s.no}</div><p class="pt" data-say="${s.t}"><img src="${IMG(s.icon)}" alt="">${s.t}</p>
         ${open?`<div class="pst">${st.map(n=>`<img class="pix" src="${IMG(n)}" alt="">`).join('')||'<span class="ghost">스티커를 붙여요</span>'}</div>
           ${s.pick?`<div class="ppick">${ch?`<span class="picked">${S.level==='pic'?`<img class="pix" src="${IMG(ch.icon)}" alt="">`:''}${S.level==='pic'?ch.s:ch.t}</span>`:''}${w?`<span class="picked wimg" data-w="${w}">손글씨</span>`:''}<button class="btn sm pick" data-no="${s.no}">${ch||w?'다시 고르기':S.level==='wri'?'한 문장 쓰기':'고르기'}</button></div>`:''}`
         :`<div class="plock"><img class="pix" src="${IMG('lock')}" alt=""><span>미션 ${s.no}을 끝내면 열려요</span></div>`}</div>`;}).join('')}</div>

@@ -57,7 +57,7 @@ SCREENS.sheet=app=>{
     const reasons=pic?[['내가 직접 해야 배워요','book'],['확인은 항상 내가 해요','magnifier']]:[['내가 직접 해야 배워요','book'],['아이디어만 도움 받고 싶어요','bulb'],['확인은 항상 내가 해요','magnifier']];
     return `<section class="wsec">${head(3,'m3')}
       <p class="wq" data-say="${p.name}을 만들어요. 단계마다 누가 할지 골라 동그라미 하세요. 어느 쪽을 골라도 좋아요.">${pic?`<b>${p.name}</b> 만들기. 누가 할까요? ○ 해요.`:`<b>${p.name}</b>을(를) 만들어요. 단계마다 누가 할지 골라 ○ 하세요. 어느 쪽을 골라도 좋아요.`}</p>
-      <div class="wsteps">${p.steps.map((s,k)=>`<div class="wstep"><div class="wpic"><img src="${IMG(s.icon)}" alt=""><span data-say="${k+1}단계. ${s.t}">${k+1}단계: ${s.t}</span></div>
+      <div class="wsteps">${p.steps.map((s,k)=>`<div class="wstep"><div class="wpic"><img src="${IMG(s.exi)}" alt=""><span data-say="${k+1}단계. ${s.t}. 예시. ${s.ex}">${k+1}단계: ${s.t}<small class="wex">예시: ${s.ex}</small></span></div>
         <div class="wch">${box('내가 직접','person',false,'person')}${box('AI 친구 도움','robot',false,'ai')}</div></div>`).join('')}</div>
       <p class="wkey show">정답이 따로 없어요. 고른 까닭을 함께 이야기해요. 마지막 확인은 내가 해요.</p>
       ${lv==='wri'?lines('왜 그렇게 골랐나요? 한 문장으로 써 보세요.',2):`<p class="wq" data-say="왜 그렇게 골랐나요?">왜 그렇게 골랐나요? ○ 하세요.</p><div class="wch wide">${reasons.map(([t,i])=>box(t,i,false)).join('')}</div>`}

@@ -132,8 +132,8 @@ function choices(host,{opts,pics=false,cols=0,onPick,confirm='골랐어요'}){
 }
 
 /* ---------- 한 문장 답하기 (쓰기형): 쓰기 또는 말하기, 보기 고르기도 가능 ---------- */
-function answerStep(body,{q,mid,rec,fallback,next,star=true,pre=''}){
-  body.innerHTML=`${pre}${bub(q)}<div class="ans"><div class="ansL"></div><div class="ansR"><p class="hint">쓰거나, 말로 답해요.</p><div class="recbox"></div><button class="btn go done" disabled><img class="pix" src="${IMG('okgreen')}" alt=""><span>다 했어요</span></button>${fallback?`<button class="btn sm alt">보기에서 고를래요</button>`:''}</div></div>`;
+function answerStep(body,{q,mid,rec,fallback,next,star=true,pre='',ex=null}){
+  body.innerHTML=`${pre}${bub(q)}<div class="ans"><div class="ansL"></div><div class="ansR">${ex?`<div class="exbox" data-say="예시. ${ex.t}"><img src="${IMG(ex.pic)}" alt=""><p><em>예시</em>${ex.t}</p></div>`:''}<p class="hint">쓰거나, 말로 답해요.</p><div class="recbox"></div><button class="btn go done" disabled><img class="pix" src="${IMG('okgreen')}" alt=""><span>다 했어요</span></button>${fallback?`<button class="btn sm alt">보기에서 고를래요</button>`:''}</div></div>`;
   say(q.replace(/<[^>]+>/g,''));
   const P=pad($('.ansL',body));let audioId=null;const done=$('.done',body);
   const upd=()=>{done.disabled=P.empty()&&!audioId;};P.onChange(upd);

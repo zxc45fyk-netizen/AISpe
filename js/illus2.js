@@ -103,4 +103,14 @@ function storyPics(key,icon){
     <path d="M38 8 h50 a6 6 0 0 1 6 6 v30 a6 6 0 0 1 -6 6 h-40 l-8 8 v-8 h-2 a6 6 0 0 1 -6 -6 v-30 a6 6 0 0 1 6 -6z" fill="#dcefff" stroke="#2f6fb8" stroke-width="3"/>
     ${I(46,10,.38)}${BODY(76,74,16,'#f08a24')}${FACE(76,60,13,'#5a3620')}<g transform="translate(46 56) scale(.3)">${SVGI.magnifier}</g>`;
 }
+/* 예시 그림: 같은 일을 '내가 직접' 할 때와 'AI 친구 도움'을 받을 때 */
+function exImg(kind,icon){const k=`ex${kind}_${icon}`;
+  if(!SVGI[k]){const I=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})">${SVGI[icon]}</g>`;
+    SVGI[k]=kind==='me'?`${PANEL('#fff3e4')}${BODY(28,72,20,'#f08a24')}${FACE(28,52,16,'#5a3620')}
+      <path d="M44 80 Q52 72 58 66" stroke="${K}" stroke-width="9" stroke-linecap="round" fill="none"/><path d="M44 80 Q52 72 58 66" stroke="#f08a24" stroke-width="5" stroke-linecap="round" fill="none"/>
+      <circle cx="73" cy="42" r="25" fill="#fff" stroke="#f08a24" stroke-width="3"/>${I(54,23,.38)}`
+    :`${PANEL('#eef7ff')}${MINIBOT(2,40,.46)}
+      <path d="M42 6 h48 a6 6 0 0 1 6 6 v40 a6 6 0 0 1 -6 6 h-30 l-14 12 l4 -12 h-8 a6 6 0 0 1 -6 -6 v-40 a6 6 0 0 1 6 -6z" fill="#fff" stroke="#2f6fb8" stroke-width="3"/>${I(46,10,.44)}
+      ${BODY(82,90,11,'#f08a24')}${FACE(82,80,9,'#5a3620')}`;}
+  return IMG(k);}
 storyPics('sw','word');storyPics('sg','gift');storyPics('ss','sandwich');storyPics('sp','group');

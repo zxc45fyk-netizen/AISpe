@@ -40,7 +40,7 @@ function m1quiz(items){return (body,{next,rec})=>{
   },next);
 };}
 function m1why(body,{next,rec,mid}){
-  answerStep(body,{q:'AI 친구가 잘하는 일과 어려운 일은 왜 다를까요? 한 문장으로 써 보거나 말해 봐요.',mid,rec,next,
+  answerStep(body,{q:'AI 친구가 잘하는 일과 어려운 일은 왜 다를까요? 한 문장으로 써 보거나 말해 봐요.',mid,rec,next,ex:{pic:'bowl',t:'AI는 맛을 느낄 수 없어요.'},
     fallback:['AI는 맛을 느낄 수 없어요','친구 마음은 사람이 알아요','약속은 우리가 함께 정해요','AI는 계산과 길 찾기를 잘해요']});
 }
 
@@ -96,7 +96,7 @@ function m2checks(items,ctx){return (body,{next,rec})=>{
         if(p.v!==it.ok){tries++;cheer('다시 한 번 볼까요?',false);const ql=$('.qline',body);ql.textContent='다시 한 번 볼까요? '+it.look;ql.dataset.say=ql.textContent;speak(ql.textContent);return false;}
         rec.reason(`로봇 친구: "${it.say}"`,p.t+(tries?` (${tries}번 더 해 봄)`:''));cheer(null,true,b);
         {const ql=$('.qline',body);ql.textContent=Q;ql.dataset.say=Q;}
-        if(!it.ok)ctx.fixes.push(it.fix);
+        if(!it.ok){ctx.fixes.push(it.fix);ctx.items.push(it);}
         const last=i===items.length-1;
         const msg=it.ok?'맞아요! 확인해 보니 그림과 같아요. 확인은 항상 내가 해요.':`맞아요! ${it.fix} AI 친구도 틀릴 수 있어요. 마지막에 확인하는 사람은 나예요.`;
         const cb=$('.cbox',body);cb.innerHTML=`<div class="lesson person" data-say="${msg}">${it.ok?`<p>확인해 보니 그림과 같아요.</p>`:`<p>${it.fix}</p>`}<p><b>${it.ok?'확인은 항상 내가 해요.':'AI 친구도 틀릴 수 있어요.<br>마지막에 확인하는 사람은 나예요.'}</b></p></div>`;
@@ -104,7 +104,7 @@ function m2checks(items,ctx){return (body,{next,rec})=>{
   },next);
 };}
 function m2say(ctx){return (body,{next,rec,mid})=>{
-  answerStep(body,{q:'로봇 친구가 틀리게 말한 것을 하나 골라, 바르게 고쳐 쓰거나 말해 봐요.',mid,rec,next,
+  answerStep(body,{q:'로봇 친구가 틀리게 말한 것을 하나 골라, 바르게 고쳐 쓰거나 말해 봐요.',mid,rec,next,ex:ctx.items.length?{pic:ctx.items[0].pic,t:ctx.items[0].fix}:{pic:'ck_apple',t:'사과는 3개예요.'},
     fallback:ctx.fixes.length?ctx.fixes:['사과는 3개예요','공은 의자 아래에 있어요']});
 };}
 
@@ -123,9 +123,9 @@ function m3choose(p,pi,k,picks){return (body,{next,rec})=>{
   const head=k===0?`${pi+1}번째 만들기는 ${p.name}이에요. `:'';
   const lbl=`${k+1}단계: ${s.t}`;
   body.innerHTML=`<div class="m3">${qcards()}<div class="m3c">${bub(`${head}${lbl}. 누가 할까요?`)}<div class="m3row">${posterHTML(p,k,picks)}<div class="who2">
-    <div class="s3 big" data-say="${lbl}"><img src="${IMG(s.icon)}" alt=""><span>${lbl}</span></div>
-    <div class="two-btn"><button class="opt person" data-w="me"><img src="${IMG('person')}" alt=""><span>내가 직접</span></button><button class="opt ai" data-w="ai"><img src="${IMG('robot')}" alt=""><span>AI 친구 도움</span></button></div></div></div></div></div>`;
-  say(`${head}${lbl}. 누가 할까요? 내가 직접, 아니면 AI 친구 도움.`);
+    <div class="qex" data-say="${lbl}. 예를 들면, ${s.ex}"><img src="${IMG(s.exi)}" alt=""><div><b>${lbl}</b><p><em>예시</em>${s.ex}</p></div></div>
+    <div class="two-btn"><button class="opt person" data-w="me" data-say="내가 직접 해요."><img class="exi" src="${exImg('me',s.exi)}" alt="아이가 직접 하는 그림"><span>내가 직접</span></button><button class="opt ai" data-w="ai" data-say="AI 친구에게 도움을 받아요."><img class="exi" src="${exImg('ai',s.exi)}" alt="AI 친구가 도와주는 그림"><span>AI 친구 도움</span></button></div></div></div></div></div>`;
+  say(`${head}${lbl}. 예를 들면, ${s.ex} 누가 할까요? 내가 직접, 아니면 AI 친구 도움.`);
   $$('.two-btn .opt',body).forEach(b=>b.onclick=()=>{const w=b.dataset.w;$$('.two-btn .opt',body).forEach(x=>{x.disabled=true;x.classList.toggle('sel',x===b);});
     picks[k]=w;rec.item(`${p.name} - ${s.t}`,w==='me'?'내가 직접':'AI 친구 도움',0);sfx('ok');
     setBub(body,w==='me'?s.me:s.ai);$('.poster',body).outerHTML=posterHTML(p,k+1,picks);
@@ -134,7 +134,7 @@ function m3choose(p,pi,k,picks){return (body,{next,rec})=>{
 };}
 function m3reason(body,{next,rec,mid}){
   const lv=S.level;const q='왜 그렇게 골랐나요?';
-  if(lv==='wri'){answerStep(body,{q:'왜 그렇게 골랐나요? 한 문장으로 쓰거나 말해 봐요.',mid,rec,next,pre:'',fallback:['내가 직접 해야 배워요','아이디어만 도움 받고 싶어요','확인은 항상 내가 해요']});return;}
+  if(lv==='wri'){answerStep(body,{q:'왜 그렇게 골랐나요? 한 문장으로 쓰거나 말해 봐요.',mid,rec,next,pre:'',ex:{pic:'magnifier',t:'확인은 항상 내가 해요.'},fallback:['내가 직접 해야 배워요','아이디어만 도움 받고 싶어요','확인은 항상 내가 해요']});return;}
   body.innerHTML=`<div class="m3">${qcards()}<div class="m3c">${bub(q)}<div class="cbox"></div></div></div>`;say(q);
   const opts=lv==='pic'?[{t:'내가 직접 해야 배워요',icon:'book'},{t:'확인은 항상 내가 해요',icon:'magnifier'}]
     :[{t:'내가 직접 해야 배워요',icon:'book'},{t:'아이디어만 도움 받고 싶어요',icon:'bulb'},{t:'확인은 항상 내가 해요',icon:'magnifier'}];
@@ -164,7 +164,7 @@ function m4sort(cards){return (body,{next,rec})=>{
   });
 };}
 function m4mine(body,{next,rec,mid}){
-  answerStep(body,{q:'내 생활에서 AI 친구에게 도움 받고 싶은 일 한 가지를 쓰거나 말해 봐요.',mid,rec,next,
+  answerStep(body,{q:'내 생활에서 AI 친구에게 도움 받고 싶은 일 한 가지를 쓰거나 말해 봐요.',mid,rec,next,ex:{pic:'weather',t:'내일 날씨 알아보기'},
     fallback:['모르는 낱말 뜻 찾기','내일 날씨 알아보기','좋아하는 노래 추천 받기','가고 싶은 곳 길 찾기']});
 }
 
@@ -174,7 +174,7 @@ const MISSION_STEPS={
     const st=[m1sort(shuffle([...g.slice(0,n),...h.slice(0,n)])),m1quiz(shuffle([...g.slice(n,n+2),...h.slice(n,n+2)]))];
     if(lv==='wri')st.push(m1why);return st;},
   m2:lv=>{const [s1,s2]=shuffle(BANK2_ORDER);const T=shuffle(BANK2_CHECK.filter(c=>c.ok)),F=shuffle(BANK2_CHECK.filter(c=>!c.ok));
-    const chk=shuffle([T[0],F[0],F[1],shuffle([T[1],F[2]])[0]]);const ctx={fixes:[]};
+    const chk=shuffle([T[0],F[0],F[1],shuffle([T[1],F[2]])[0]]);const ctx={fixes:[],items:[]};
     const st=[m2order(s1),m2hands,m2checks(chk,ctx),m2order(s2,true)];if(lv==='wri')st.push(m2say(ctx));return st;},
   m3:lv=>{const ps=shuffle(BANK3).slice(0,3);const st=[m3intro(ps)];
     ps.forEach((p,pi)=>{const picks=[];[0,1,2].forEach(k=>st.push(m3choose(p,pi,k,picks)));});st.push(m3reason);return st;},
